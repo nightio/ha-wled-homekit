@@ -1,0 +1,32 @@
+{
+  "title": "WLED HomeKit",
+  "config": {
+    "step": {
+      "user": {
+        "title": "WLED HomeKit",
+        "description": "Select one or more controllers. To include future devices automatically, select only “All WLED”. Separate bridge. Pair it in Apple Home using the Home Assistant notification. Existing bridges stay unchanged.",
+        "data": {
+          "device": "WLED controllers",
+          "port": "TCP port"
+        }
+      },
+      "reconfigure": {
+        "title": "WLED HomeKit",
+        "data": {
+          "device": "WLED controllers"
+        },
+        "description": "Select one or more controllers. To include future devices automatically, select only “All WLED”."
+      }
+    },
+    "error": {
+      "port_in_use": "Port in use",
+      "missing": "Device unavailable",
+      "empty": "Select at least one controller.",
+      "mixed": "Uncheck All WLED to select individual controllers."
+    },
+    "abort": {
+      "already_configured": "Bridge already configured",
+      "reconfigure_successful": "Bridge updated"
+    }
+  }
+}
