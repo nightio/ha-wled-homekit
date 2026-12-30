@@ -147,3 +147,22 @@ class Test(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(acc.add_preload_service.call_count, 2)
         self.assertEqual(acc.add_preload_service.call_args.kwargs["unique_id"], "preset:B")
         self.assertEqual(acc.add_preload_service.return_value.display_name, "B - dev")
+
+    def test_master_and_firmware_share_unique_id(self):
+        def entity(name):
+            return NS(platform="wled", device_id="dev", disabled_by=None,
+                      unique_id="aa", entity_id=name)
+
+        self.data["light.master"] = NS(state="off")
+        self.data["light.test_1"] = NS(state="on")
+        pair = [entity("light.master"), entity("update.firmware")]
+        for extra in (pair, pair[::-1]):
+            with self.subTest(last=extra[-1].entity_id):
+                strip = discover(self.rows + extra, self.data.get, str)["light.test"]
+                self.assertEqual(strip.master, "light.master")
+                for action, args in (("turn_on", {}), ("turn_off", {}),
+                                     ("turn_on", {"brightness_pct": 45})):
+                    self.assertEqual(commands(strip, self.data.get, action, args),
+                                     [(action, dict(args, entity_id="light.master"))])
+                self.assertEqual(strip.segments, ("light.test", "light.test_1"))
+                self.assertEqual(strip.options, ("A", "B"))
