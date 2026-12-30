@@ -31,8 +31,10 @@ def scan(hass, device="*", previous=None):
                     name, device, previous)
 
 
-def attach(acc, strip, refresh):
+def attach(acc, strip, refresh, style="device_first", excluded=()):
     """Add services before HAP publishes this accessory. Leave existing bridges unchanged."""
+    if strip.device in excluded:
+        return
     hass = acc.hass
     switches = {}
     primary = acc.char_on.service
@@ -80,7 +82,7 @@ def attach(acc, strip, refresh):
     def schedule(option):
         hass.async_create_task(activate(option))
 
-    for option, label in display_labels(strip.options).items():
+    for option, label in display_labels(strip.options, strip.name, style).items():
         service = acc.add_preload_service("Switch", ["Name", "ConfiguredName"],
                                           unique_id="preset:" + option)
         service.display_name = label
@@ -146,7 +148,7 @@ class Bridge(hk.HomeKit):
         if strip.master:
             acc._subscriptions.append(async_track_state_change_event(
                 self.hass, [strip.master], acc.update_master))
-        attach(acc, strip, self.schedule_refresh)
+        attach(acc, strip, self.schedule_refresh, self.preset_style, self.no_presets)
         self.bridge.add_accessory(acc)
         return acc
 
@@ -205,6 +207,8 @@ async def async_setup_entry(hass, entry):
                     await network.async_get_announce_addresses(hass),
                     entry.entry_id, entry.title)
     bridge.device = entry.data["device"]
+    bridge.preset_style = entry.data.get("preset_style", "device_first")
+    bridge.no_presets = frozenset(entry.data.get("no_presets", ()))
     bridge.pending = None
     bridge.closing = False
     entry.runtime_data = HomeKitEntryData(homekit=bridge)

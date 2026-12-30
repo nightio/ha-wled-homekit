@@ -72,10 +72,19 @@ def discover(rows, get_state, device_name, chosen="*", previous=None):
     return result
 
 
-def display_labels(options):
+NAME_FORMATS = ("device_first", "preset", "preset_first")
+
+
+def _short(text, size):
+    return text.encode("utf-8")[:size].decode("utf-8", "ignore").rstrip()
+
+
+def display_labels(options, device="", style="preset"):
     """Keep the original WLED identifiers; simplify only the Apple-facing labels."""
     result = {}
     used = set()
+    device = " ".join("".join(c if c.isalnum() else " " for c in device).split())
+    device = _short(device, 30) or ("WLED" if style != "preset" else "")
     for option in sorted(set(options)):
         words = "".join(c if c.isalnum() else " " for c in option).split()
         stem = " ".join(words) or "Preset"
@@ -83,7 +92,12 @@ def display_labels(options):
         number = 1
         while True:
             size = 64 - len(suffix)
-            part = stem.encode("utf-8")[:size].decode("utf-8", "ignore").rstrip()
+            if style == "preset":
+                part = _short(stem, size)
+            else:
+                preset = _short(stem, size - len(device.encode("utf-8")) - 3)
+                part = (f"{device} - {preset}" if style == "device_first"
+                        else f"{preset} - {device}")
             label = part + suffix
             if label.casefold() not in used:
                 break
