@@ -127,3 +127,23 @@ class Test(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(calls.await_count,2)
         self.assertEqual(calls.await_args_list[0].args,("light","turn_on",{"entity_id":"light.test"}))
         self.assertEqual(calls.await_args.args,("select","select_option",{"entity_id":"select.a","option":"C"}))
+
+    def test_preset_style(self):
+        for style, name in [("device_first", "Desk - Blue"), ("preset", "Blue"),
+                            ("preset_first", "Blue - Desk")]:
+            self.assertEqual(display_labels(["Blue"], "Desk", style)["Blue"], name)
+            labels = display_labels(["Ż" * 50 + v for v in "AB"], "Ć" * 50, style)
+            self.assertEqual(len(set(labels.values())), 2)
+            self.assertTrue(all(len(v.encode()) <= 64 for v in labels.values()))
+
+    def test_preset_exclusion(self):
+        strip = self.lookup()["light.test"]
+        acc = Mock(hass=NS(states=NS(get=self.data.get)), _subscriptions=[])
+        attach(acc, strip, Mock(), "device_first", ["dev"])
+        acc.add_preload_service.assert_not_called()
+        self.assertFalse(acc._subscriptions)
+        self.assertEqual(target(strip, self.data.get), "light.test")
+        attach(acc, strip, Mock(), "preset_first", ["other"])
+        self.assertEqual(acc.add_preload_service.call_count, 2)
+        self.assertEqual(acc.add_preload_service.call_args.kwargs["unique_id"], "preset:B")
+        self.assertEqual(acc.add_preload_service.return_value.display_name, "B - dev")
