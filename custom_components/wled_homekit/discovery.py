@@ -36,7 +36,13 @@ def discover(rows, get_state, device_name, chosen="*", previous=None):
     for row in rows:
         if row.disabled_by is not None:
             continue
-        if row.platform == "wled" and row.device_id:
+        if row.platform != "wled" or not row.device_id:
+            continue
+        # The firmware update and master light share the same WLED unique ID.
+        # Only index lights and preset selectors, regardless of registry order.
+        if row.entity_id.startswith("light.") or (
+            row.entity_id.startswith("select.") and row.unique_id.endswith("_preset")
+        ):
             by_device[row.device_id][row.unique_id] = row.entity_id
     result = {}
     for device, entities in by_device.items():
