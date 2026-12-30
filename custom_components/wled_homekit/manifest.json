@@ -1,0 +1,21 @@
+{
+  "domain": "wled_homekit",
+  "name": "WLED HomeKit",
+  "after_dependencies": [
+    "wled"
+  ],
+  "codeowners": [
+    "@nightio"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "homekit",
+    "network"
+  ],
+  "documentation": "https://github.com/nightio/ha-wled-homekit",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/nightio/ha-wled-homekit/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
