@@ -1,0 +1,58 @@
+name: Validate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m unittest discover -s tests -v
+  compatibility:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        core: ['2026.12.4', stable]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check imports and HomeKit interfaces
+        run: |
+          docker run --rm --entrypoint python3 -v "$PWD:/project:ro" -w /project \
+            -e PYTHONPATH=/project ghcr.io/home-assistant/home-assistant:${{ matrix.core }} tests/check_core.py
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: [hacs, hassfest, tests, compatibility]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the validated commit with generated notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version custom_components/wled_homekit/manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if git ls-remote --exit-code origin "refs/tags/v$version"; then exit 1; fi
+          gh release create "v$version" --target "$GITHUB_SHA" --title "WLED HomeKit $version" --generate-notes --notes-file RELEASE.md
