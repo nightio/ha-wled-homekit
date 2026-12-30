@@ -4,18 +4,22 @@
     "step": {
       "user": {
         "title": "WLED HomeKit",
-        "description": "Wybierz jeden lub kilka kontrolerów. Aby automatycznie dodawać też nowe urządzenia, zaznacz tylko „Wszystkie WLED”. Osobny mostek. Do parowania w Apple Dom użyj powiadomienia z HA. Pozostałe mostki pozostaną bez zmian.",
+        "description": "Wybierz jeden lub kilka kontrolerów. Aby automatycznie dodawać też nowe urządzenia, zaznacz tylko „Wszystkie WLED”. Osobny mostek. Do parowania w Apple Dom użyj powiadomienia z HA. Pozostałe mostki pozostaną bez zmian. Zaznacz poniżej lampy, które mają zachować tylko sterowanie światłem. Ukrycie presetów może wpłynąć na sceny i automatyzacje.",
         "data": {
           "device": "Kontrolery WLED",
-          "port": "Port TCP"
+          "port": "Port TCP",
+          "preset_style": "Format nazw presetów",
+          "no_presets": "Lampy bez presetów"
         }
       },
       "reconfigure": {
         "title": "WLED HomeKit",
         "data": {
-          "device": "Kontrolery WLED"
+          "device": "Kontrolery WLED",
+          "preset_style": "Format nazw presetów",
+          "no_presets": "Lampy bez presetów"
         },
-        "description": "Wybierz jeden lub kilka kontrolerów. Aby automatycznie dodawać też nowe urządzenia, zaznacz tylko „Wszystkie WLED”."
+        "description": "Wybierz jeden lub kilka kontrolerów. Aby automatycznie dodawać też nowe urządzenia, zaznacz tylko „Wszystkie WLED”. Zaznacz poniżej lampy, które mają zachować tylko sterowanie światłem. Ukrycie presetów może wpłynąć na sceny i automatyzacje."
       }
     },
     "error": {
@@ -27,6 +31,15 @@
     "abort": {
       "already_configured": "Mostek już istnieje",
       "reconfigure_successful": "Zaktualizowano mostek"
+    }
+  },
+  "selector": {
+    "preset_style": {
+      "options": {
+        "device_first": "Lampa - Preset",
+        "preset": "Tylko preset",
+        "preset_first": "Preset - Lampa"
+      }
     }
   }
 }

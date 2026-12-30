@@ -4,18 +4,22 @@
     "step": {
       "user": {
         "title": "WLED HomeKit",
-        "description": "Select one or more controllers. To include future devices automatically, select only “All WLED”. Separate bridge. Pair it in Apple Home using the Home Assistant notification. Existing bridges stay unchanged.",
+        "description": "Select one or more controllers. To include future devices automatically, select only “All WLED”. Separate bridge. Pair it in Apple Home using the Home Assistant notification. Existing bridges stay unchanged. Under Lights without presets, select controllers to expose as lights only. Hiding presets may affect scenes and automations.",
         "data": {
           "device": "WLED controllers",
-          "port": "TCP port"
+          "port": "TCP port",
+          "preset_style": "Preset name format",
+          "no_presets": "Lights without presets"
         }
       },
       "reconfigure": {
         "title": "WLED HomeKit",
         "data": {
-          "device": "WLED controllers"
+          "device": "WLED controllers",
+          "preset_style": "Preset name format",
+          "no_presets": "Lights without presets"
         },
-        "description": "Select one or more controllers. To include future devices automatically, select only “All WLED”."
+        "description": "Select one or more controllers. To include future devices automatically, select only “All WLED”. Under Lights without presets, select controllers to expose as lights only. Hiding presets may affect scenes and automations."
       }
     },
     "error": {
@@ -27,6 +31,15 @@
     "abort": {
       "already_configured": "Bridge already configured",
       "reconfigure_successful": "Bridge updated"
+    }
+  },
+  "selector": {
+    "preset_style": {
+      "options": {
+        "device_first": "Light - Preset",
+        "preset": "Preset only",
+        "preset_first": "Preset - Light"
+      }
     }
   }
 }

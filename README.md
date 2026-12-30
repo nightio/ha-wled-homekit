@@ -28,6 +28,14 @@ A dedicated local bridge runs inside Home Assistant alongside any existing bridg
 4. Open the pairing notification in Home Assistant. In Apple Home, choose **Add Accessory** and scan the bridge code. Keep the code private.
 5. Assign each accessory to a room. If the same lights appear twice, check which other bridges expose them before changing any filters.
 
+## Preset controls
+
+Open **Settings → Devices & services → WLED HomeKit → Reconfigure**.
+
+- **Preset name format** applies to the whole bridge. Choose **Light - Preset** (default, including upgrades), **Preset only** for the original labels, or **Preset - Light**. Apple Home may retain previously saved names.
+- **Lights without presets** hides all preset switches for the checked controllers. Power, brightness and color remain available. Clear a checkbox to restore the switches. An empty list exposes presets for all selected controllers, including new ones in All WLED mode.
+- The exclusions use Home Assistant device IDs. They never add an unselected light. Review any scenes and automations using switches before hiding them.
+
 ## Daily use
 
 | Action | Result |

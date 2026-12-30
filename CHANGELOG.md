@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+Include the controller name in preset labels by default. Choose either order or the
+original preset-only labels. Hide preset switches for individual controllers while
+keeping their light controls. The original preset keys and accessory IDs stay unchanged.
+
 ## 1.0.0
 
 First public distribution. Includes English and Polish setup, Marketplace metadata,
