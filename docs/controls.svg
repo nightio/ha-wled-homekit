@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="246" viewBox="0 0 720 246" role="img" aria-labelledby="title">
+<title id="title">Example controller with a light at 65 percent and Aurora selected</title>
+<rect width="720" height="246" rx="26" fill="#0f1730"/>
+<g font-family="system-ui,sans-serif" fill="#f3f6ff">
+<text x="32" y="46" font-size="24" font-weight="600">Studio strip</text>
+<text x="688" y="44" text-anchor="end" fill="#a9bbdd" font-size="14">ONE ACCESSORY</text>
+<rect x="32" y="72" width="312" height="144" rx="18" fill="#253257"/>
+<text x="54" y="110" font-size="19">Light</text>
+<circle cx="302" cy="104" r="13" fill="#76a5ff"/>
+<rect x="54" y="142" width="268" height="12" rx="6" fill="#45577f"/>
+<rect x="54" y="142" width="174" height="12" rx="6" fill="#76a5ff"/>
+<text x="54" y="191" font-size="17">Brightness 65%</text>
+<g font-size="17">
+<rect x="366" y="72" width="322" height="44" rx="14" fill="#5be4c4"/>
+<text x="384" y="100" fill="#0f1730">Aurora</text><text x="638" y="100" fill="#0f1730">On</text>
+<rect x="366" y="122" width="322" height="44" rx="14" fill="#253257"/>
+<text x="384" y="150">Sunset</text><text x="638" y="150">Off</text>
+<rect x="366" y="172" width="322" height="44" rx="14" fill="#253257"/>
+<text x="384" y="200">Reading</text><text x="638" y="200">Off</text>
+</g></g></svg>
