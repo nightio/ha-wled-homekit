@@ -6,9 +6,9 @@ Control a WLED strip and its presets from one accessory in Apple Home.
 Each controller gets a dimmable color light and a named switch for each preset.
 A dedicated local bridge runs inside Home Assistant alongside any existing bridges.
 
-![Example light and preset controls](docs/controls.svg)
+<img src="docs/04B021F4-A556-4CEB-8B9E-08F11431572F_1_201_a.jpeg" width="320" alt="Apple Home showing the Desk ambient light, color picker and Flow Stripe Rainbow preset switch">
 
-*Illustration of the controls. Apple Home chooses the actual layout and may group services differently.*
+*Apple Home groups the light and its preset switches under one accessory. The layout may vary by device.*
 
 ## Before you install
 
